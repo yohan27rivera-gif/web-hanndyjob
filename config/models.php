@@ -280,11 +280,16 @@ return [
         */
 
         'except' => [
-    'cache', 'cache_locks', 'failed_jobs', 'job_batches',
-    'jobs', 'migrations', 'model_has_permissions',
-    'model_has_roles', 'password_reset_tokens',
-    'password_resets', 'permissions', 'personal_access_tokens',
-    'role_has_permissions', 'roles', 'sessions', 'users', 'User'
+    'migrations',
+    'failed_jobs',
+    'password_reset_tokens',
+    'personal_access_tokens',
+    'users',
+    'cache',
+    'cache_locks',
+    'jobs',
+    'job_batches',
+    'sessions',
 ],
 
         /*

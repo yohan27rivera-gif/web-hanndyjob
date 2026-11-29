@@ -16,7 +16,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $razon_social
  * @property string $nit
  * @property string $correo
- * @property int $telefono
+ * @property string $telefono
  * @property string|null $descripcion_empresa
  * @property string|null $direccion
  * @property string|null $ciudad
@@ -27,6 +27,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property Collection|Calificacione[] $calificaciones
  * @property Collection|Chatbot[] $chatbots
  * @property Collection|Contratacion[] $contratacions
+ * @property Collection|OfertaEmpleo[] $oferta_empleos
  *
  * @package App\Models
  */
@@ -37,7 +38,6 @@ class PerfilEmpleador extends Model
 	public $timestamps = false;
 
 	protected $casts = [
-		'telefono' => 'int',
 		'id_user' => 'int'
 	];
 
@@ -71,5 +71,10 @@ class PerfilEmpleador extends Model
 	public function contratacions()
 	{
 		return $this->hasMany(Contratacion::class, 'id_perfil_empleador');
+	}
+
+	public function oferta_empleos()
+	{
+		return $this->hasMany(OfertaEmpleo::class, 'id_perfil_empleador');
 	}
 }

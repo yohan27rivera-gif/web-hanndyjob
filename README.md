@@ -1,66 +1,86 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# HanndyJob
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Plataforma web de contratación de mano de obra: los empleadores publican ofertas, los trabajadores se postulan y se gestionan contrataciones y calificaciones.
 
-## About Laravel
+Hecho con Laravel 12, Livewire Starter Kit (Livewire 4 + Volt + Flux) y MySQL/MariaDB (XAMPP).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Instalación (primera vez)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Requisitos: XAMPP (PHP 8.2+ y MySQL encendidos), Composer, Node.js y Git.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+1. Clonar el repositorio y entrar a la rama de trabajo:
 
-## Learning Laravel
+   ```powershell
+   git clone https://github.com/yohan27rivera-gif/web-hanndyjob.git
+   cd web-hanndyjob
+   git checkout livewire
+   ```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+2. Instalar dependencias:
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+   ```powershell
+   composer install
+   npm install
+   ```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+3. Crear el archivo de entorno y la llave de la aplicación:
 
-## Laravel Sponsors
+   ```powershell
+   copy .env.example .env
+   php artisan key:generate
+   ```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+4. En el archivo `.env`, configurar la base de datos:
 
-### Premium Partners
+   ```
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=hanndyjob
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+5. Crear la base de datos e importar la estructura. En phpMyAdmin o MySQL Workbench:
+   - Crear una base llamada `hanndyjob` con cotejamiento `utf8mb4_general_ci`.
+   - Importar el archivo [`database/hanndyjob_estructura.sql`](database/hanndyjob_estructura.sql).
 
-## Contributing
+   No hace falta `php artisan migrate`: las tablas ya vienen en el script.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+6. Compilar los estilos y arrancar el proyecto (dos terminales):
 
-## Code of Conduct
+   ```powershell
+   npm run dev
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+   ```powershell
+   php artisan serve
+   ```
 
-## Security Vulnerabilities
+   Abrir http://127.0.0.1:8000, registrarse y entrar.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Cómo trabajamos en equipo
 
-## License
+- Antes de empezar, traer los cambios de los demás:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+  ```powershell
+  git pull origin livewire
+  ```
+
+- Cada quien trabaja una parte distinta (por ejemplo: CRUD de ofertas, postulaciones, reportes) para no editar los mismos archivos al mismo tiempo.
+- Subir cambios con commits pequeños y mensajes claros:
+
+  ```powershell
+  git add .
+  git commit -m "Agregar CRUD de ofertas"
+  git push origin livewire
+  ```
+
+- Cuando un avance funcione, se pasa a `main` con una Pull Request en GitHub.
+- Si alguien cambia la base de datos, debe volver a exportar `database/hanndyjob_estructura.sql` y subirlo, para que todos tengan la misma estructura.
+
+## Notas
+
+- Los modelos de `app/Models` se generaron desde la base con Reliese (`php artisan code:models`). En `config/models.php` están excluidas las tablas de Laravel (`users`, `cache`, `jobs`, `sessions`…) para no sobrescribir `User.php`.
+- `config/livewire.php` ajusta la plantilla de páginas para que el Starter Kit funcione con Livewire 4.
+- El aviso `Module "openssl" is already loaded` viene de tener `extension=openssl` repetido en `C:\xampp\php\php.ini`; no afecta el proyecto.

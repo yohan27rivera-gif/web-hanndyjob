@@ -15,7 +15,7 @@ use Illuminate\Database\Eloquent\Model;
  * 
  * @property int $id_oferta
  * @property int $id_perfil_empleador
- * @property int $id_perfil_trabajador
+ * @property int|null $id_perfil_trabajador
  * @property string $titulo
  * @property string|null $descripcion
  * @property string|null $salario
@@ -25,7 +25,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property Carbon|null $fecha_publicacion
  * @property string $estado
  * 
- * @property PerfilTrabajador $perfil_trabajador
+ * @property PerfilEmpleador $perfil_empleador
+ * @property PerfilTrabajador|null $perfil_trabajador
  * @property Collection|Postulacion[] $postulacions
  *
  * @package App\Models
@@ -54,6 +55,11 @@ class OfertaEmpleo extends Model
 		'fecha_publicacion',
 		'estado'
 	];
+
+	public function perfil_empleador()
+	{
+		return $this->belongsTo(PerfilEmpleador::class, 'id_perfil_empleador');
+	}
 
 	public function perfil_trabajador()
 	{
