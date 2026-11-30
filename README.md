@@ -49,7 +49,13 @@ Requisitos: XAMPP (PHP 8.2+ y MySQL encendidos), Composer, Node.js y Git.
 
    (Otra opción: importar [`database/hanndyjob_estructura.sql`](database/hanndyjob_estructura.sql), que deja la base igual.)
 
-6. Compilar los estilos y arrancar el proyecto (dos terminales):
+6. Permitir que se vean las fotos y logos que suben los usuarios (solo una vez):
+
+   ```powershell
+   php artisan storage:link
+   ```
+
+7. Compilar los estilos y arrancar el proyecto (dos terminales):
 
    ```powershell
    npm run dev
@@ -82,6 +88,32 @@ Route::middleware(['auth', 'role:empleador'])->group(function () {
 
 En código: `$user->hasRole('trabajador')`, `$user->perfilTrabajador`, `$user->perfilEmpleador`. En Blade: `@role('empleador') ... @endrole`.
 
+## Controladores, rutas y vistas
+
+Todo lo de HanndyJob se hace con **controladores** (MVC). Así están los perfiles; úsenlos como ejemplo para las ofertas, postulaciones, etc.
+
+| Método | URL | Controlador | Acción |
+|---|---|---|---|
+| GET | `/elegir-rol` | `RolController@create` | Pantalla para elegir rol |
+| POST | `/elegir-rol` | `RolController@store` | Guardar el rol |
+| GET | `/perfil/trabajador` | `PerfilTrabajadorController@show` | Ver mi perfil |
+| GET | `/perfil/trabajador/crear` | `PerfilTrabajadorController@create` | Formulario crear |
+| POST | `/perfil/trabajador` | `PerfilTrabajadorController@store` | Guardar perfil nuevo |
+| GET | `/perfil/trabajador/editar` | `PerfilTrabajadorController@edit` | Formulario editar |
+| PUT | `/perfil/trabajador` | `PerfilTrabajadorController@update` | Guardar cambios |
+| DELETE | `/perfil/trabajador` | `PerfilTrabajadorController@destroy` | Eliminar perfil |
+| … | `/perfil/empleador/…` | `PerfilEmpleadorController` | Lo mismo para la empresa |
+
+Dónde está cada parte:
+
+- **Rutas:** `routes/web.php` (con `role:` para limitar quién entra).
+- **Controladores:** `app/Http/Controllers/`.
+- **Validación:** `app/Http/Requests/` (Form Requests, con los mensajes en español y los tamaños de las columnas).
+- **Vistas:** `resources/views/perfiles/{trabajador,empleador}/` → `show`, `create`, `edit` y el parcial `_form` que comparten crear y editar. Los mensajes de éxito/error están en `resources/views/partials/mensajes.blade.php`.
+- **Pruebas:** `tests/Feature/PerfilTrabajadorTest.php`, `PerfilEmpleadorTest.php`, `RolesTest.php`. Correr con `php artisan test`.
+
+Las fotos y logos se guardan en `storage/app/public/perfiles/` y en la base solo se guarda la ruta (`foto_perfil`, `logo`).
+
 ## Cómo trabajamos en equipo
 
 - Antes de empezar, traer los cambios de los demás y aplicar los cambios de base de datos:
@@ -106,7 +138,7 @@ En código: `$user->hasRole('trabajador')`, `$user->perfilTrabajador`, `$user->p
 
 ## Notas
 
-- Los modelos de `app/Models` se generaron desde la base con Reliese (`php artisan code:models`). En `config/models.php` están excluidas las tablas de Laravel (`users`, `cache`, `jobs`, `sessions`…) para no sobrescribir `User.php`, y también las de Spatie (`roles`, `permissions`…).
+- Los modelos de `app/Models` se generaron desde la base con Reliese (`php artisan code:models`). En `config/models.php` están excluidas las tablas de Laravel (`users`, `cache`, `jobs`, `sessions`…) para no sobrescribir `User.php`, y también las de Spatie (`roles`, `permissions`…). **No vuelvan a correr `code:models` sobre `perfil_trabajador` ni `perfil_empleador`**: esos modelos ya tienen métodos agregados a mano (`user()`, `fotoUrl()`, `logoUrl()`, listas de opciones) que se perderían.
 - Las tablas propias de HanndyJob tienen migración (`database/migrations/2026_11_30_050000_create_hanndyjob_tables.php`); solo las crea si no existen, así que no afecta una base que ya las tenga.
 - `config/livewire.php` ajusta la plantilla de páginas para que el Starter Kit funcione con Livewire 4.
 - El aviso `Module "openssl" is already loaded` viene de tener `extension=openssl` repetido en `C:\xampp\php\php.ini`; no afecta el proyecto.

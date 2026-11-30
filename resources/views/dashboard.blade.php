@@ -53,7 +53,7 @@
                 class="mt-4"
                 size="sm"
                 icon="pencil-square"
-                :href="route($esEmpleador ? 'perfil.empleador' : 'perfil.trabajador')"
+                :href="route($esEmpleador ? 'perfil.empleador.edit' : 'perfil.trabajador.edit')"
                 wire:navigate
             >
                 Editar mi perfil

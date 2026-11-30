@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\PerfilEmpleadorController;
+use App\Http\Controllers\PerfilTrabajadorController;
+use App\Http\Controllers\RolController;
 use Illuminate\Support\Facades\Route;
 use Livewire\Volt\Volt;
 
@@ -12,18 +15,38 @@ Route::view('dashboard', 'dashboard')
     ->name('dashboard');
 
 // Después de registrarse: elegir si es trabajador o empleador
-Volt::route('elegir-rol', 'onboarding.elegir-rol')
-    ->middleware(['auth'])
-    ->name('elegir-rol');
+Route::middleware('auth')->controller(RolController::class)->group(function () {
+    Route::get('elegir-rol', 'create')->name('elegir-rol');
+    Route::post('elegir-rol', 'store')->name('elegir-rol.store');
+});
 
-// Perfil de cada rol (crear, ver y editar). Solo entra quien tiene ese rol.
-Volt::route('perfil/trabajador', 'perfil.trabajador')
-    ->middleware(['auth', 'role:trabajador'])
-    ->name('perfil.trabajador');
+// CRUD del perfil de trabajador. Solo entra quien tiene el rol "trabajador".
+Route::middleware(['auth', 'role:trabajador'])
+    ->prefix('perfil/trabajador')
+    ->name('perfil.trabajador.')
+    ->controller(PerfilTrabajadorController::class)
+    ->group(function () {
+        Route::get('/', 'show')->name('show');            // ver
+        Route::get('crear', 'create')->name('create');     // formulario crear
+        Route::post('/', 'store')->name('store');          // guardar nuevo
+        Route::get('editar', 'edit')->name('edit');        // formulario editar
+        Route::put('/', 'update')->name('update');         // guardar cambios
+        Route::delete('/', 'destroy')->name('destroy');    // eliminar
+    });
 
-Volt::route('perfil/empleador', 'perfil.empleador')
-    ->middleware(['auth', 'role:empleador'])
-    ->name('perfil.empleador');
+// CRUD del perfil de empleador. Solo entra quien tiene el rol "empleador".
+Route::middleware(['auth', 'role:empleador'])
+    ->prefix('perfil/empleador')
+    ->name('perfil.empleador.')
+    ->controller(PerfilEmpleadorController::class)
+    ->group(function () {
+        Route::get('/', 'show')->name('show');
+        Route::get('crear', 'create')->name('create');
+        Route::post('/', 'store')->name('store');
+        Route::get('editar', 'edit')->name('edit');
+        Route::put('/', 'update')->name('update');
+        Route::delete('/', 'destroy')->name('destroy');
+    });
 
 Route::middleware(['auth'])->group(function () {
     Route::redirect('settings', 'settings/profile');

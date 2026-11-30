@@ -28,7 +28,7 @@ class PerfilCompleto
         }
 
         if (! $user->tienePerfil()) {
-            return redirect()->route($rol === Roles::TRABAJADOR ? 'perfil.trabajador' : 'perfil.empleador');
+            return redirect()->route($rol === Roles::TRABAJADOR ? 'perfil.trabajador.create' : 'perfil.empleador.create');
         }
 
         return $next($request);
