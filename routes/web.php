@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\OfertaEmpleoController;
 use App\Http\Controllers\PerfilEmpleadorController;
 use App\Http\Controllers\PerfilTrabajadorController;
 use App\Http\Controllers\RolController;
@@ -47,6 +48,13 @@ Route::middleware(['auth', 'role:empleador'])
         Route::put('/', 'update')->name('update');
         Route::delete('/', 'destroy')->name('destroy');
     });
+
+// CRUD de ofertas de empleo. Solo empleadores con su perfil completo.
+// Route::resource crea: index, create, store, show, edit, update, destroy (ver README).
+Route::middleware(['auth', 'role:empleador', 'perfil.completo'])->group(function () {
+    Route::patch('ofertas/{oferta}/estado', [OfertaEmpleoController::class, 'cambiarEstado'])->name('ofertas.estado');
+    Route::resource('ofertas', OfertaEmpleoController::class)->parameters(['ofertas' => 'oferta']);
+});
 
 Route::middleware(['auth'])->group(function () {
     Route::redirect('settings', 'settings/profile');

@@ -56,6 +56,33 @@ class OfertaEmpleo extends Model
 		'estado'
 	];
 
+	/** Opciones del formulario (valor guardado => texto que se muestra). Los valores caben en las columnas. */
+	public const TIPOS_CONTRATO = [
+		'fijo' => 'Término fijo',
+		'indefinido' => 'Término indefinido',
+		'obra_labor' => 'Obra o labor',
+		'prestacion' => 'Prestación de servicios',
+		'por_dias' => 'Por días',
+	];
+
+	public const JORNADAS = [
+		'completa' => 'Tiempo completo',
+		'media' => 'Medio tiempo',
+		'por_horas' => 'Por horas',
+		'fines' => 'Fines de semana',
+		'nocturna' => 'Nocturna',
+	];
+
+	public const ESTADOS = [
+		'activa' => 'Activa',
+		'cerrada' => 'Cerrada',
+	];
+
+	public function estaActiva(): bool
+	{
+		return $this->estado === 'activa';
+	}
+
 	public function perfil_empleador()
 	{
 		return $this->belongsTo(PerfilEmpleador::class, 'id_perfil_empleador');
