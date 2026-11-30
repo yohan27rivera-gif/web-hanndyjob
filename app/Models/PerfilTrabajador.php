@@ -62,6 +62,38 @@ class PerfilTrabajador extends Model
 		'id_user' => 'int'
 	];
 
+	/** Opciones del formulario (valor guardado => texto que se muestra). */
+	public const TIPOS_DOCUMENTO = [
+		'CC' => 'Cédula de ciudadanía',
+		'CE' => 'Cédula de extranjería',
+		'TI' => 'Tarjeta de identidad',
+		'PAS' => 'Pasaporte',
+		'PPT' => 'Permiso por protección temporal',
+	];
+
+	public const DISPONIBILIDAD = [
+		'completa' => 'Tiempo completo',
+		'parcial' => 'Medio tiempo',
+		'fines' => 'Fines de semana',
+		'inmediata' => 'Inmediata',
+	];
+
+	/** URL pública de la foto, o null si no tiene. */
+	public function fotoUrl(): ?string
+	{
+		return $this->foto_perfil ? asset('storage/'.$this->foto_perfil) : null;
+	}
+
+	/** Indica si el perfil ya tiene postulaciones, contrataciones, etc. (entonces no se puede eliminar). */
+	public function tieneRegistrosRelacionados(): bool
+	{
+		return $this->postulacions()->exists()
+			|| $this->contratacions()->exists()
+			|| $this->calificaciones()->exists()
+			|| $this->oferta_empleos()->exists()
+			|| $this->chatbots()->exists();
+	}
+
 	public function user()
 	{
 		return $this->belongsTo(User::class, 'id_user');

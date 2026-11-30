@@ -53,6 +53,21 @@ class PerfilEmpleador extends Model
 		'id_user'
 	];
 
+	/** URL pública del logo, o null si no tiene. */
+	public function logoUrl(): ?string
+	{
+		return $this->logo ? asset('storage/'.$this->logo) : null;
+	}
+
+	/** Indica si la empresa ya tiene ofertas, contrataciones, etc. (entonces no se puede eliminar). */
+	public function tieneRegistrosRelacionados(): bool
+	{
+		return $this->oferta_empleos()->exists()
+			|| $this->contratacions()->exists()
+			|| $this->calificaciones()->exists()
+			|| $this->chatbots()->exists();
+	}
+
 	public function user()
 	{
 		return $this->belongsTo(User::class, 'id_user');
