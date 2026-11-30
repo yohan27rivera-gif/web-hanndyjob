@@ -24,10 +24,10 @@
             </div>
 
             @if ($esEmpleador)
-                <div class="rounded-xl border border-neutral-200 p-5 dark:border-neutral-700">
-                    <flux:text>Ofertas publicadas</flux:text>
-                    <flux:heading size="lg" class="mt-1">{{ $perfil->oferta_empleos()->count() }}</flux:heading>
-                </div>
+                <a href="{{ route('ofertas.index', ['estado' => 'activa']) }}" class="rounded-xl border border-neutral-200 p-5 transition hover:border-hanndy-azul dark:border-neutral-700">
+                    <flux:text>Ofertas activas</flux:text>
+                    <flux:heading size="lg" class="mt-1">{{ $perfil->oferta_empleos()->where('estado', 'activa')->count() }}</flux:heading>
+                </a>
                 <div class="rounded-xl border border-neutral-200 p-5 dark:border-neutral-700">
                     <flux:text>Contrataciones</flux:text>
                     <flux:heading size="lg" class="mt-1">{{ $perfil->contratacions()->count() }}</flux:heading>
@@ -43,6 +43,19 @@
                 </div>
             @endif
         </div>
+
+        @if ($esEmpleador)
+            <div class="flex flex-wrap items-center justify-between gap-4 rounded-xl border-t-4 border-hanndy-coral bg-zinc-50 p-5 dark:bg-zinc-800/60">
+                <div>
+                    <flux:heading size="lg">¿Necesitas personal?</flux:heading>
+                    <flux:text>Publica una oferta y recibe postulaciones de trabajadores.</flux:text>
+                </div>
+                <div class="flex gap-2">
+                    <flux:button variant="primary" icon="plus" :href="route('ofertas.create')">Publicar oferta</flux:button>
+                    <flux:button icon="briefcase" :href="route('ofertas.index')">Mis ofertas</flux:button>
+                </div>
+            </div>
+        @endif
 
         <div class="rounded-xl border border-neutral-200 p-5 dark:border-neutral-700">
             <flux:heading size="lg">{{ $esEmpleador ? $perfil->razon_social : $perfil->nombre.' '.$perfil->apellido }}</flux:heading>

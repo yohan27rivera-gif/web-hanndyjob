@@ -103,6 +103,16 @@ Todo lo de HanndyJob se hace con **controladores** (MVC). Así están los perfil
 | PUT | `/perfil/trabajador` | `PerfilTrabajadorController@update` | Guardar cambios |
 | DELETE | `/perfil/trabajador` | `PerfilTrabajadorController@destroy` | Eliminar perfil |
 | … | `/perfil/empleador/…` | `PerfilEmpleadorController` | Lo mismo para la empresa |
+| GET | `/ofertas` | `OfertaEmpleoController@index` | Mis ofertas (filtro `?estado=activa`) |
+| GET | `/ofertas/crear` | `OfertaEmpleoController@create` | Formulario publicar |
+| POST | `/ofertas` | `OfertaEmpleoController@store` | Guardar oferta |
+| GET | `/ofertas/{oferta}` | `OfertaEmpleoController@show` | Detalle y postulantes |
+| GET | `/ofertas/{oferta}/editar` | `OfertaEmpleoController@edit` | Formulario editar |
+| PUT | `/ofertas/{oferta}` | `OfertaEmpleoController@update` | Guardar cambios |
+| PATCH | `/ofertas/{oferta}/estado` | `OfertaEmpleoController@cambiarEstado` | Cerrar / reabrir |
+| DELETE | `/ofertas/{oferta}` | `OfertaEmpleoController@destroy` | Eliminar (si no tiene postulaciones) |
+
+Las ofertas usan `Route::resource(...)` y una **policy** (`app/Policies/OfertaEmpleoPolicy.php`) para que un empleador solo pueda ver, editar o borrar las ofertas de su propia empresa. Las URLs `crear`/`editar` en español se configuran en `AppServiceProvider` con `Route::resourceVerbs()`.
 
 Dónde está cada parte:
 
@@ -135,6 +145,20 @@ Las fotos y logos se guardan en `storage/app/public/perfiles/` y en la base solo
 
 - Cuando un avance funcione, se pasa a `main` con una Pull Request en GitHub.
 - Los cambios de base de datos se hacen con **migraciones** (`php artisan make:migration ...`), no a mano en Workbench. Así los demás los reciben con `php artisan migrate`. Después, volver a exportar `database/hanndyjob_estructura.sql`.
+
+## Colores y marca
+
+Los colores salen del mockup (HANN azul, DY coral, JOB verde) y están en `resources/css/app.css`:
+
+| Clase Tailwind | Color | Uso |
+|---|---|---|
+| `text-hanndy-azul` / `bg-hanndy-azul` | `rgb(8, 145, 236)` | Logo |
+| `text-hanndy-coral` / `border-hanndy-coral` | coral `#ff7f50` | Borde superior de tarjetas |
+| `text-hanndy-verde` / `bg-hanndy-verde` | `rgb(9, 182, 17)` | Estados positivos (oferta activa) |
+| `bg-accent`, botones `variant="primary"` | azul `#0671b8` | Botones y enlaces (un poco más oscuro para que se lea el texto blanco) |
+
+- Nombre con colores: `<x-hanndy-wordmark />`. Etiqueta de estado de oferta: `<x-estado-oferta :estado="$oferta->estado" />`.
+- Después de cambiar estilos o clases en las vistas: `npm run build` (o tener `npm run dev` abierto).
 
 ## Notas
 

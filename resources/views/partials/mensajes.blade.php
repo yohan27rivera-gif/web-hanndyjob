@@ -4,6 +4,11 @@
         'perfil-creado' => '¡Tu perfil quedó creado!',
         'perfil-actualizado' => 'Cambios guardados.',
         'perfil-eliminado' => 'El perfil se eliminó. Puedes crearlo de nuevo cuando quieras.',
+        'oferta-creada' => '¡Oferta publicada! Ya la pueden ver los trabajadores.',
+        'oferta-actualizada' => 'Cambios guardados.',
+        'oferta-cerrada' => 'La oferta se cerró y ya no recibirá postulaciones.',
+        'oferta-reabierta' => 'La oferta está activa otra vez.',
+        'oferta-eliminada' => 'La oferta se eliminó.',
     ];
 @endphp
 

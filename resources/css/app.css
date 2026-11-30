@@ -23,16 +23,24 @@
     --color-zinc-900: #171717;
     --color-zinc-950: #0a0a0a;
 
-    --color-accent: var(--color-neutral-800);
-    --color-accent-content: var(--color-neutral-800);
+    /* Colores de HanndyJob (del mockup: HANN azul, DY coral, JOB verde) */
+    --color-hanndy-azul: rgb(8, 145, 236);
+    --color-hanndy-coral: #ff7f50;
+    --color-hanndy-verde: rgb(9, 182, 17);
+    --color-hanndy-fondo: aliceblue;
+
+    /* Color principal de botones y enlaces (Flux usa "accent").
+       Azul un poco más oscuro que el del logo para que el texto blanco se lea bien. */
+    --color-accent: #0671b8;
+    --color-accent-content: #0671b8;
     --color-accent-foreground: var(--color-white);
 }
 
 @layer theme {
     .dark {
-        --color-accent: var(--color-white);
-        --color-accent-content: var(--color-white);
-        --color-accent-foreground: var(--color-neutral-800);
+        --color-accent: #38a9f5;
+        --color-accent-content: #5cb9f7;
+        --color-accent-foreground: var(--color-neutral-950);
     }
 }
 

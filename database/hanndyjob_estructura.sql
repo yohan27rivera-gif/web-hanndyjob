@@ -166,10 +166,10 @@ CREATE TABLE `oferta_empleo` (
   `id_oferta` int(11) NOT NULL AUTO_INCREMENT,
   `id_perfil_empleador` int(11) NOT NULL,
   `id_perfil_trabajador` int(11) DEFAULT NULL,
-  `titulo` varchar(50) NOT NULL,
-  `descripcion` varchar(100) DEFAULT NULL,
+  `titulo` varchar(100) NOT NULL,
+  `descripcion` varchar(1000) DEFAULT NULL,
   `salario` varchar(50) DEFAULT NULL,
-  `ubicacion` varchar(30) DEFAULT NULL,
+  `ubicacion` varchar(100) DEFAULT NULL,
   `tipo_contrato` varchar(20) DEFAULT NULL,
   `jornada` varchar(15) DEFAULT NULL,
   `fecha_publicacion` date DEFAULT NULL,
@@ -322,5 +322,5 @@ CREATE TABLE `users` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
-INSERT INTO `migrations` VALUES (1,'0001_01_01_000000_create_users_table',1),(2,'0001_01_01_000001_create_cache_table',1),(3,'0001_01_01_000002_create_jobs_table',1),(4,'2026_11_30_041424_create_permission_tables',2),(5,'2026_11_30_050000_create_hanndyjob_tables',2),(6,'2026_11_30_050100_add_id_user_to_perfil_trabajador',2),(7,'2026_11_30_050200_create_hanndyjob_roles',2),(8,'2026_11_30_050300_ampliar_columnas_de_perfiles',3);
+INSERT INTO `migrations` VALUES (1,'0001_01_01_000000_create_users_table',1),(2,'0001_01_01_000001_create_cache_table',1),(3,'0001_01_01_000002_create_jobs_table',1),(4,'2026_11_30_041424_create_permission_tables',2),(5,'2026_11_30_050000_create_hanndyjob_tables',2),(6,'2026_11_30_050100_add_id_user_to_perfil_trabajador',2),(7,'2026_11_30_050200_create_hanndyjob_roles',2),(8,'2026_11_30_050300_ampliar_columnas_de_perfiles',3),(9,'2026_11_30_060000_ampliar_columnas_de_oferta_empleo',4);
 INSERT INTO `roles` VALUES (1,'trabajador','web','2026-11-30 09:15:50','2026-11-30 09:15:50'),(2,'empleador','web','2026-11-30 09:15:50','2026-11-30 09:15:50');
