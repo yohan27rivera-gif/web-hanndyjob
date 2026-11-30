@@ -110,10 +110,29 @@ class RolesTest extends TestCase
         $this->actingAs($user);
 
         Volt::test('perfil.trabajador')
-            ->set('nombre', 'Maximiliano')
+            ->set('nombre', str_repeat('a', 51))
             ->set('apellido', '')
             ->call('guardar')
             ->assertHasErrors(['nombre' => 'max', 'apellido' => 'required']);
+    }
+
+    public function test_long_real_names_are_accepted(): void
+    {
+        $user = User::factory()->create();
+        $user->assignRole('trabajador');
+        $this->actingAs($user);
+
+        Volt::test('perfil.trabajador')
+            ->set('nombre', 'Maximiliano Alejandro')
+            ->set('apellido', 'Rodríguez Valderrama')
+            ->set('numero_documento', '1098765432')
+            ->set('telefono', '3109876543')
+            ->set('profesion', 'Maestro de obra')
+            ->set('direccion', 'Calle 45 Sur # 12-34, barrio San Cristóbal')
+            ->call('guardar')
+            ->assertHasNoErrors();
+
+        $this->assertDatabaseHas('perfil_trabajador', ['id_user' => $user->id, 'nombre' => 'Maximiliano Alejandro']);
     }
 
     public function test_employer_can_create_profile(): void

@@ -28,7 +28,7 @@ new class extends Component {
         if ($perfil) {
             $this->existe = true;
             $this->fill(collect($perfil->only(array_keys($this->rules())))->map(fn ($v) => (string) $v)->all());
-        } elseif (strlen(Auth::user()->email) <= 30) {
+        } elseif (strlen(Auth::user()->email) <= 100) {
             $this->correo = Auth::user()->email;
         }
     }
@@ -39,13 +39,13 @@ new class extends Component {
         $perfilId = Auth::user()->perfilEmpleador()->value('id_perfil_empleador');
 
         return [
-            'razon_social' => ['required', 'string', 'max:30'],
+            'razon_social' => ['required', 'string', 'max:100'],
             'nit' => ['required', 'regex:/^[0-9-]+$/', 'max:15', Rule::unique('perfil_empleador', 'nit')->ignore($perfilId, 'id_perfil_empleador')],
-            'correo' => ['required', 'email', 'max:30'],
+            'correo' => ['required', 'email', 'max:100'],
             'telefono' => ['required', 'regex:/^[0-9+ ]{7,15}$/'],
             'descripcion_empresa' => ['nullable', 'string', 'max:400'],
-            'direccion' => ['nullable', 'string', 'max:30'],
-            'ciudad' => ['nullable', 'string', 'max:15'],
+            'direccion' => ['nullable', 'string', 'max:100'],
+            'ciudad' => ['nullable', 'string', 'max:50'],
         ];
     }
 
@@ -90,18 +90,18 @@ new class extends Component {
 
     <form wire:submit="guardar" class="my-6 space-y-6">
         <div class="grid gap-6 sm:grid-cols-2">
-            <flux:input wire:model="razon_social" label="Razón social o nombre" maxlength="30" required autofocus />
+            <flux:input wire:model="razon_social" label="Razón social o nombre" maxlength="100" required autofocus />
             <flux:input wire:model="nit" label="NIT" placeholder="900123456-7" maxlength="15" required />
         </div>
 
         <div class="grid gap-6 sm:grid-cols-2">
-            <flux:input wire:model="correo" label="Correo de contacto" type="email" maxlength="30" required />
+            <flux:input wire:model="correo" label="Correo de contacto" type="email" maxlength="100" required />
             <flux:input wire:model="telefono" label="Teléfono" type="tel" maxlength="15" required />
         </div>
 
         <div class="grid gap-6 sm:grid-cols-2">
-            <flux:input wire:model="direccion" label="Dirección" maxlength="30" />
-            <flux:input wire:model="ciudad" label="Ciudad" maxlength="15" />
+            <flux:input wire:model="direccion" label="Dirección" maxlength="100" />
+            <flux:input wire:model="ciudad" label="Ciudad" maxlength="50" />
         </div>
 
         <flux:textarea wire:model="descripcion_empresa" label="Descripción de la empresa" maxlength="400" rows="4" />

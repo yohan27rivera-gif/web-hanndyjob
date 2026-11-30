@@ -47,16 +47,16 @@ new class extends Component {
         $perfilId = Auth::user()->perfilTrabajador()->value('id_perfil_trabajador');
 
         return [
-            'nombre' => ['required', 'string', 'max:10'],
-            'apellido' => ['required', 'string', 'max:10'],
+            'nombre' => ['required', 'string', 'max:50'],
+            'apellido' => ['required', 'string', 'max:50'],
             'tipo_documento' => ['required', Rule::in(array_keys(self::TIPOS_DOCUMENTO))],
             'numero_documento' => ['required', 'regex:/^[0-9A-Za-z]+$/', 'max:15', Rule::unique('perfil_trabajador', 'numero_documento')->ignore($perfilId, 'id_perfil_trabajador')],
-            'correo' => ['required', 'email', 'max:50'],
+            'correo' => ['required', 'email', 'max:100'],
             'telefono' => ['required', 'regex:/^[0-9+ ]{7,15}$/'],
             'profesion' => ['required', 'string', 'max:50'],
             'experiencia' => ['nullable', 'string', 'max:500'],
             'descripcion' => ['nullable', 'string', 'max:500'],
-            'direccion' => ['nullable', 'string', 'max:20'],
+            'direccion' => ['nullable', 'string', 'max:100'],
             'disponibilidad' => ['required', Rule::in(array_keys(self::DISPONIBILIDAD))],
         ];
     }
@@ -103,8 +103,8 @@ new class extends Component {
 
     <form wire:submit="guardar" class="my-6 space-y-6">
         <div class="grid gap-6 sm:grid-cols-2">
-            <flux:input wire:model="nombre" label="Nombre" maxlength="10" required autofocus />
-            <flux:input wire:model="apellido" label="Apellido" maxlength="10" required />
+            <flux:input wire:model="nombre" label="Nombre" maxlength="50" required autofocus />
+            <flux:input wire:model="apellido" label="Apellido" maxlength="50" required />
         </div>
 
         <div class="grid gap-6 sm:grid-cols-2">
@@ -117,7 +117,7 @@ new class extends Component {
         </div>
 
         <div class="grid gap-6 sm:grid-cols-2">
-            <flux:input wire:model="correo" label="Correo de contacto" type="email" maxlength="50" required />
+            <flux:input wire:model="correo" label="Correo de contacto" type="email" maxlength="100" required />
             <flux:input wire:model="telefono" label="Teléfono" type="tel" maxlength="15" required />
         </div>
 
@@ -130,7 +130,7 @@ new class extends Component {
             </flux:select>
         </div>
 
-        <flux:input wire:model="direccion" label="Barrio o dirección" maxlength="20" />
+        <flux:input wire:model="direccion" label="Barrio o dirección" maxlength="100" />
         <flux:textarea wire:model="experiencia" label="Experiencia" placeholder="Trabajos que has hecho, años de experiencia…" maxlength="500" rows="3" />
         <flux:textarea wire:model="descripcion" label="Sobre ti" maxlength="500" rows="3" />
 
