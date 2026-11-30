@@ -11,7 +11,14 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        //
+        $middleware->alias([
+            // Spatie Laravel Permission: ->middleware('role:empleador')
+            'role' => \Spatie\Permission\Middleware\RoleMiddleware::class,
+            'permission' => \Spatie\Permission\Middleware\PermissionMiddleware::class,
+            'role_or_permission' => \Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,
+            // HanndyJob: exige rol elegido y perfil completo
+            'perfil.completo' => \App\Http\Middleware\PerfilCompleto::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

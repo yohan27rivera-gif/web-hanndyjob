@@ -25,7 +25,9 @@ use Illuminate\Database\Eloquent\Model;
  * @property string|null $direccion
  * @property string|null $disponibilidad
  * @property string|null $foto_perfil
- * 
+ * @property int|null $id_user
+ *
+ * @property User|null $user
  * @property Collection|Calificacione[] $calificaciones
  * @property Collection|Chatbot[] $chatbots
  * @property Collection|Contratacion[] $contratacions
@@ -52,8 +54,18 @@ class PerfilTrabajador extends Model
 		'descripcion',
 		'direccion',
 		'disponibilidad',
-		'foto_perfil'
+		'foto_perfil',
+		'id_user'
 	];
+
+	protected $casts = [
+		'id_user' => 'int'
+	];
+
+	public function user()
+	{
+		return $this->belongsTo(User::class, 'id_user');
+	}
 
 	public function calificaciones()
 	{

@@ -290,6 +290,12 @@ return [
     'jobs',
     'job_batches',
     'sessions',
+    // Tablas de Spatie Laravel Permission (ya traen sus propios modelos)
+    'roles',
+    'permissions',
+    'model_has_roles',
+    'model_has_permissions',
+    'role_has_permissions',
 ],
 
         /*
