@@ -1,6 +1,6 @@
--- Estructura de la base hanndyjob (sin datos).
+-- Estructura de la base hanndyjob (sin datos), incluye roles de Spatie.
 -- Importar: crear la base "hanndyjob" (utf8mb4) y ejecutar este archivo.
--- Incluye los registros de la tabla migrations para que "php artisan migrate" no intente recrear tablas.
+-- Alternativa: con la base vacia, ejecutar "php artisan migrate".
 
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
@@ -140,6 +140,28 @@ CREATE TABLE `migrations` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `model_has_permissions` (
+  `permission_id` bigint(20) unsigned NOT NULL,
+  `model_type` varchar(255) NOT NULL,
+  `model_id` bigint(20) unsigned NOT NULL,
+  PRIMARY KEY (`permission_id`,`model_id`,`model_type`),
+  KEY `model_has_permissions_model_id_model_type_index` (`model_id`,`model_type`),
+  CONSTRAINT `model_has_permissions_permission_id_foreign` FOREIGN KEY (`permission_id`) REFERENCES `permissions` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `model_has_roles` (
+  `role_id` bigint(20) unsigned NOT NULL,
+  `model_type` varchar(255) NOT NULL,
+  `model_id` bigint(20) unsigned NOT NULL,
+  PRIMARY KEY (`role_id`,`model_id`,`model_type`),
+  KEY `model_has_roles_model_id_model_type_index` (`model_id`,`model_type`),
+  CONSTRAINT `model_has_roles_role_id_foreign` FOREIGN KEY (`role_id`) REFERENCES `roles` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `oferta_empleo` (
   `id_oferta` int(11) NOT NULL AUTO_INCREMENT,
   `id_perfil_empleador` int(11) NOT NULL,
@@ -173,13 +195,13 @@ CREATE TABLE `password_reset_tokens` (
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `perfil_empleador` (
   `id_perfil_empleador` int(11) NOT NULL AUTO_INCREMENT,
-  `razon_social` varchar(30) NOT NULL,
+  `razon_social` varchar(100) NOT NULL,
   `nit` varchar(15) NOT NULL,
-  `correo` varchar(30) NOT NULL,
+  `correo` varchar(100) NOT NULL,
   `telefono` varchar(15) NOT NULL,
   `descripcion_empresa` varchar(400) DEFAULT NULL,
-  `direccion` varchar(30) DEFAULT NULL,
-  `ciudad` varchar(15) DEFAULT NULL,
+  `direccion` varchar(100) DEFAULT NULL,
+  `ciudad` varchar(50) DEFAULT NULL,
   `logo` varchar(500) DEFAULT NULL,
   `id_user` bigint(20) unsigned DEFAULT NULL,
   PRIMARY KEY (`id_perfil_empleador`),
@@ -191,20 +213,35 @@ CREATE TABLE `perfil_empleador` (
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `perfil_trabajador` (
   `id_perfil_trabajador` int(11) NOT NULL AUTO_INCREMENT,
-  `nombre` varchar(10) DEFAULT NULL,
-  `apellido` varchar(10) DEFAULT NULL,
+  `nombre` varchar(50) DEFAULT NULL,
+  `apellido` varchar(50) DEFAULT NULL,
   `tipo_documento` varchar(10) DEFAULT NULL,
   `numero_documento` varchar(15) DEFAULT NULL,
-  `correo` varchar(50) DEFAULT NULL,
+  `correo` varchar(100) DEFAULT NULL,
   `telefono` varchar(15) DEFAULT NULL,
   `profesion` varchar(50) DEFAULT NULL,
   `experiencia` varchar(500) DEFAULT NULL,
   `descripcion` varchar(500) DEFAULT NULL,
-  `direccion` varchar(20) DEFAULT NULL,
+  `direccion` varchar(100) DEFAULT NULL,
   `disponibilidad` varchar(10) DEFAULT NULL,
   `foto_perfil` varchar(300) DEFAULT NULL,
-  PRIMARY KEY (`id_perfil_trabajador`)
+  `id_user` bigint(20) unsigned DEFAULT NULL,
+  PRIMARY KEY (`id_perfil_trabajador`),
+  UNIQUE KEY `uq_trabajador_user` (`id_user`),
+  CONSTRAINT `fk_trabajador_user` FOREIGN KEY (`id_user`) REFERENCES `users` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `permissions` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) NOT NULL,
+  `guard_name` varchar(255) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `permissions_name_guard_name_unique` (`name`,`guard_name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
@@ -222,6 +259,29 @@ CREATE TABLE `postulacion` (
   CONSTRAINT `postulacion_ibfk_2` FOREIGN KEY (`id_oferta`) REFERENCES `oferta_empleo` (`id_oferta`),
   CONSTRAINT `chk_postulacion_estado` CHECK (`estado` in ('pendiente','aceptada','rechazada'))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `role_has_permissions` (
+  `permission_id` bigint(20) unsigned NOT NULL,
+  `role_id` bigint(20) unsigned NOT NULL,
+  PRIMARY KEY (`permission_id`,`role_id`),
+  KEY `role_has_permissions_role_id_foreign` (`role_id`),
+  CONSTRAINT `role_has_permissions_permission_id_foreign` FOREIGN KEY (`permission_id`) REFERENCES `permissions` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `role_has_permissions_role_id_foreign` FOREIGN KEY (`role_id`) REFERENCES `roles` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `roles` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) NOT NULL,
+  `guard_name` varchar(255) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `roles_name_guard_name_unique` (`name`,`guard_name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
@@ -262,4 +322,5 @@ CREATE TABLE `users` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
-INSERT INTO `migrations` VALUES (1,'0001_01_01_000000_create_users_table',1),(2,'0001_01_01_000001_create_cache_table',1),(3,'0001_01_01_000002_create_jobs_table',1);
+INSERT INTO `migrations` VALUES (1,'0001_01_01_000000_create_users_table',1),(2,'0001_01_01_000001_create_cache_table',1),(3,'0001_01_01_000002_create_jobs_table',1),(4,'2026_11_30_041424_create_permission_tables',2),(5,'2026_11_30_050000_create_hanndyjob_tables',2),(6,'2026_11_30_050100_add_id_user_to_perfil_trabajador',2),(7,'2026_11_30_050200_create_hanndyjob_roles',2),(8,'2026_11_30_050300_ampliar_columnas_de_perfiles',3);
+INSERT INTO `roles` VALUES (1,'trabajador','web','2026-11-30 09:15:50','2026-11-30 09:15:50'),(2,'empleador','web','2026-11-30 09:15:50','2026-11-30 09:15:50');

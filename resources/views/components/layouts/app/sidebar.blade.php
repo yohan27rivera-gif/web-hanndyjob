@@ -14,6 +14,12 @@
             <flux:navlist variant="outline">
                 <flux:navlist.group heading="Platform" class="grid">
                     <flux:navlist.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>Dashboard</flux:navlist.item>
+                    @role('trabajador')
+                        <flux:navlist.item icon="user-circle" :href="route('perfil.trabajador')" :current="request()->routeIs('perfil.trabajador')" wire:navigate>Mi perfil</flux:navlist.item>
+                    @endrole
+                    @role('empleador')
+                        <flux:navlist.item icon="building-office-2" :href="route('perfil.empleador')" :current="request()->routeIs('perfil.empleador')" wire:navigate>Mi empresa</flux:navlist.item>
+                    @endrole
                 </flux:navlist.group>
             </flux:navlist>
 
