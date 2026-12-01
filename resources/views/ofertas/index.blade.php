@@ -31,28 +31,38 @@
                 <flux:text class="mt-1">Publica tu primera oferta para empezar a recibir postulaciones.</flux:text>
             </div>
         @else
-            <div class="mt-6 overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-700">
-                <table class="w-full min-w-[640px] text-left text-sm">
-                    <thead class="bg-zinc-50 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
+            {{-- Tabla con DataTables: buscador, paginación y reportes en Excel/PDF (ver partials/datatables.blade.php) --}}
+            <div class="tabla-reporte mt-6">
+                <table
+                    class="data-table w-full text-left text-sm"
+                    data-titulo="Ofertas de empleo · {{ auth()->user()->perfilEmpleador?->razon_social }}{{ $estado ? ' ('.(\App\Models\OfertaEmpleo::ESTADOS[$estado] ?? $estado).'s)' : '' }}"
+                    data-archivo="ofertas-hanndyjob-{{ now()->format('Y-m-d') }}"
+                >
+                    <thead>
                         <tr>
-                            <th class="px-4 py-3 font-medium">Oferta</th>
-                            <th class="px-4 py-3 font-medium">Publicada</th>
-                            <th class="px-4 py-3 font-medium">Estado</th>
-                            <th class="px-4 py-3 text-center font-medium">Postulantes</th>
-                            <th class="px-4 py-3"><span class="sr-only">Acciones</span></th>
+                            <th>Oferta</th>
+                            <th>Ubicación</th>
+                            <th>Jornada</th>
+                            <th>Salario</th>
+                            <th>Publicada</th>
+                            <th>Estado</th>
+                            <th>Postulantes</th>
+                            <th class="no-export no-sort"><span class="sr-only">Acciones</span></th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-zinc-200 dark:divide-zinc-700">
+                    <tbody>
                         @foreach ($ofertas as $oferta)
                             <tr>
-                                <td class="px-4 py-3">
+                                <td>
                                     <a href="{{ route('ofertas.show', $oferta) }}" class="font-semibold text-zinc-900 hover:text-accent-content dark:text-white">{{ $oferta->titulo }}</a>
-                                    <div class="text-zinc-500 dark:text-zinc-400">{{ $oferta->ubicacion }} · {{ \App\Models\OfertaEmpleo::JORNADAS[$oferta->jornada] ?? $oferta->jornada }}</div>
                                 </td>
-                                <td class="px-4 py-3 whitespace-nowrap text-zinc-600 dark:text-zinc-300">{{ $oferta->fecha_publicacion?->format('d/m/Y') }}</td>
-                                <td class="px-4 py-3"><x-estado-oferta :estado="$oferta->estado" /></td>
-                                <td class="px-4 py-3 text-center font-semibold">{{ $oferta->postulacions_count }}</td>
-                                <td class="px-4 py-3">
+                                <td>{{ $oferta->ubicacion }}</td>
+                                <td>{{ \App\Models\OfertaEmpleo::JORNADAS[$oferta->jornada] ?? $oferta->jornada }}</td>
+                                <td>{{ $oferta->salario ?: 'A convenir' }}</td>
+                                <td class="whitespace-nowrap" data-order="{{ $oferta->fecha_publicacion?->format('Y-m-d') }}">{{ $oferta->fecha_publicacion?->format('d/m/Y') }}</td>
+                                <td data-order="{{ $oferta->estado }}"><x-estado-oferta :estado="$oferta->estado" /></td>
+                                <td class="font-semibold">{{ $oferta->postulacions_count }}</td>
+                                <td>
                                     <div class="flex justify-end gap-1">
                                         <flux:button size="sm" variant="ghost" icon="eye" :href="route('ofertas.show', $oferta)" aria-label="Ver" />
                                         <flux:button size="sm" variant="ghost" icon="pencil-square" :href="route('ofertas.edit', $oferta)" aria-label="Editar" />
@@ -63,8 +73,6 @@
                     </tbody>
                 </table>
             </div>
-
-            <div class="mt-4">{{ $ofertas->links() }}</div>
         @endif
     </section>
 </x-layouts.app>

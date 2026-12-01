@@ -61,17 +61,38 @@
         @if ($oferta->postulacions->isEmpty())
             <flux:text class="mt-2">Todavía nadie se ha postulado a esta oferta.</flux:text>
         @else
-            <ul class="mt-3 divide-y divide-zinc-200 rounded-xl border border-zinc-200 dark:divide-zinc-700 dark:border-zinc-700">
-                @foreach ($oferta->postulacions as $postulacion)
-                    <li class="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
-                        <div>
-                            <span class="font-semibold">{{ $postulacion->perfil_trabajador?->nombre }} {{ $postulacion->perfil_trabajador?->apellido }}</span>
-                            <span class="text-sm text-zinc-500 dark:text-zinc-400">· {{ $postulacion->perfil_trabajador?->profesion }}</span>
-                        </div>
-                        <span class="text-sm capitalize text-zinc-600 dark:text-zinc-300">{{ $postulacion->estado }}</span>
-                    </li>
-                @endforeach
-            </ul>
+            {{-- Reporte de postulantes con DataTables (Excel / PDF) --}}
+            <div class="tabla-reporte mt-3">
+                <table
+                    class="data-table w-full text-left text-sm"
+                    data-titulo="Postulantes · {{ $oferta->titulo }}"
+                    data-archivo="postulantes-oferta-{{ $oferta->id_oferta }}"
+                >
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Profesión</th>
+                            <th>Teléfono</th>
+                            <th>Correo</th>
+                            <th>Fecha</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($oferta->postulacions as $postulacion)
+                            @php($trabajador = $postulacion->perfil_trabajador)
+                            <tr>
+                                <td class="font-semibold">{{ $trabajador?->nombre }} {{ $trabajador?->apellido }}</td>
+                                <td>{{ $trabajador?->profesion }}</td>
+                                <td>{{ $trabajador?->telefono }}</td>
+                                <td class="break-all">{{ $trabajador?->correo }}</td>
+                                <td class="whitespace-nowrap" data-order="{{ $postulacion->fecha_postulacion?->format('Y-m-d') }}">{{ $postulacion->fecha_postulacion?->format('d/m/Y') }}</td>
+                                <td class="capitalize">{{ $postulacion->estado }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
         @endif
 
         <flux:separator variant="subtle" class="my-8" />

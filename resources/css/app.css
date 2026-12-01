@@ -72,3 +72,87 @@ select:focus[data-flux-control] {
 /* \[:where(&)\]:size-4 {
     @apply size-4;
 } */
+
+/* ------------------------------------------------------------------
+   DataTables (reportes) con los colores de HanndyJob, en claro y oscuro.
+   Las tablas van dentro de <div class="tabla-reporte">.
+   ------------------------------------------------------------------ */
+.tabla-reporte {
+    @apply overflow-x-auto rounded-xl border border-zinc-200 p-4 dark:border-zinc-700;
+}
+
+.tabla-reporte .dataTables_wrapper {
+    @apply text-sm text-zinc-700 dark:text-zinc-300;
+}
+
+/* Botones Copiar / CSV / Excel / PDF / Imprimir */
+.tabla-reporte .dt-buttons {
+    @apply mb-3 flex flex-wrap gap-2;
+}
+.tabla-reporte button.dt-button,
+.tabla-reporte div.dt-button {
+    @apply m-0 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-sm font-medium text-zinc-800 shadow-xs transition dark:border-zinc-600 dark:bg-zinc-800 dark:text-white;
+    background-image: none !important;
+}
+.tabla-reporte button.dt-button:hover:not(.disabled) {
+    @apply border-accent bg-zinc-50 text-accent-content dark:bg-zinc-700;
+    background-image: none !important;
+}
+.tabla-reporte button.buttons-excel { @apply border-hanndy-verde/50; }
+.tabla-reporte button.buttons-pdf { @apply border-hanndy-coral/60; }
+
+/* Buscador */
+.tabla-reporte .dataTables_filter { @apply mb-3; }
+.tabla-reporte .dataTables_filter input {
+    @apply ml-2 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-sm text-zinc-800 outline-none focus:ring-2 focus:ring-accent dark:border-zinc-600 dark:bg-zinc-800 dark:text-white;
+}
+
+/* Tabla */
+.tabla-reporte table.dataTable { @apply border-collapse; width: 100% !important; }
+.tabla-reporte table.dataTable thead th {
+    @apply border-b border-zinc-200 bg-zinc-50 px-3 py-2.5 font-medium text-zinc-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-400;
+}
+.tabla-reporte table.dataTable tbody td {
+    @apply border-b border-zinc-100 bg-transparent px-3 py-2.5 align-middle dark:border-zinc-700/70;
+}
+.tabla-reporte table.dataTable tbody tr { @apply bg-transparent; }
+.tabla-reporte table.dataTable.no-footer { @apply border-b-0; }
+.tabla-reporte table.dataTable.display tbody tr:hover > *,
+.tabla-reporte table.dataTable tbody tr:hover > * {
+    box-shadow: none !important;
+    @apply bg-zinc-50 dark:bg-zinc-700/40;
+}
+
+/* Información y paginación */
+.tabla-reporte .dataTables_info { @apply pt-3 text-zinc-500 dark:text-zinc-400; }
+.tabla-reporte .dataTables_paginate { @apply pt-3; }
+/* El CSS de DataTables pone color #333 fijo; estas reglas llevan .tabla-reporte .dataTables_wrapper
+   para tener más prioridad y verse bien en modo oscuro. */
+.tabla-reporte .dataTables_wrapper .dataTables_filter,
+.tabla-reporte .dataTables_wrapper .dataTables_info,
+.tabla-reporte .dataTables_wrapper .dataTables_length,
+.tabla-reporte .dataTables_wrapper .dataTables_processing {
+    color: var(--color-zinc-600);
+}
+.dark .tabla-reporte .dataTables_wrapper .dataTables_filter,
+.dark .tabla-reporte .dataTables_wrapper .dataTables_info,
+.dark .tabla-reporte .dataTables_wrapper .dataTables_length {
+    color: var(--color-zinc-300);
+}
+.tabla-reporte .dataTables_wrapper .dataTables_paginate .paginate_button,
+.tabla-reporte .dataTables_wrapper .dataTables_paginate .paginate_button.disabled {
+    border: 0 !important;
+    border-radius: 0.375rem;
+    background: transparent !important;
+    color: var(--color-zinc-700) !important;
+}
+.dark .tabla-reporte .dataTables_wrapper .dataTables_paginate .paginate_button,
+.dark .tabla-reporte .dataTables_wrapper .dataTables_paginate .paginate_button.disabled {
+    color: var(--color-zinc-300) !important;
+}
+.tabla-reporte .dataTables_wrapper .dataTables_paginate .paginate_button.current,
+.tabla-reporte .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+    background: var(--color-accent) !important;
+    color: var(--color-accent-foreground) !important;
+}
+.tabla-reporte .dataTables_paginate .paginate_button.disabled { @apply opacity-40; }

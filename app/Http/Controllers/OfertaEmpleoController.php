@@ -17,7 +17,11 @@ use Illuminate\View\View;
  */
 class OfertaEmpleoController extends Controller
 {
-    /** GET /ofertas — Mis ofertas (con filtro por estado). */
+    /**
+     * GET /ofertas — Mis ofertas (con filtro por estado).
+     * Se traen todas (sin paginar en el servidor) porque DataTables pagina en el navegador
+     * y así el reporte de Excel/PDF incluye todas las ofertas, no solo una página.
+     */
     public function index(Request $request): View
     {
         $estado = $request->query('estado');
@@ -27,8 +31,7 @@ class OfertaEmpleoController extends Controller
             ->withCount('postulacions')
             ->when(array_key_exists((string) $estado, OfertaEmpleo::ESTADOS), fn ($q) => $q->where('estado', $estado))
             ->orderByDesc('id_oferta')
-            ->paginate(10)
-            ->withQueryString();
+            ->get();
 
         return view('ofertas.index', compact('ofertas', 'estado'));
     }
