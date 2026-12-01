@@ -104,6 +104,49 @@ class OfertaEmpleoTest extends TestCase
         $this->get('/ofertas?estado=cerrada')->assertSee('Ayudante de obra')->assertDontSee('Pintor de fachadas');
     }
 
+    public function test_offers_table_is_a_full_report_with_datatables(): void
+    {
+        $user = $this->empleador();
+        foreach (range(1, 12) as $n) {
+            $this->ofertaDe($user, ['titulo' => "Oferta número $n"]);
+        }
+
+        $html = $this->actingAs($user)->get('/ofertas')->assertOk()->getContent();
+
+        // La tabla usa DataTables, tiene título y nombre de archivo para el reporte
+        $this->assertStringContainsString('class="data-table', $html);
+        $this->assertStringContainsString('data-archivo="ofertas-hanndyjob-', $html);
+        // La columna de acciones no se exporta ni se ordena
+        $this->assertStringContainsString('class="no-export no-sort"', $html);
+        // Sin paginación del servidor: las 12 ofertas están en la página (el reporte las incluye todas)
+        $this->assertSame(12, substr_count($html, 'Oferta número '));
+    }
+
+    public function test_applicants_are_listed_in_a_report_table(): void
+    {
+        $user = $this->empleador();
+        $oferta = $this->ofertaDe($user);
+        $trabajador = PerfilTrabajador::create(['nombre' => 'Luis', 'apellido' => 'Mora', 'profesion' => 'Soldador', 'telefono' => '3115556677', 'correo' => 'luis@correo.co']);
+        Postulacion::create(['id_perfil_trabajador' => $trabajador->id_perfil_trabajador, 'id_oferta' => $oferta->id_oferta, 'fecha_postulacion' => '2026-11-29']);
+
+        $this->actingAs($user)->get(route('ofertas.show', $oferta))
+            ->assertOk()
+            ->assertSee('data-archivo="postulantes-oferta-'.$oferta->id_oferta.'"', false)
+            ->assertSee('Luis Mora')
+            ->assertSee('Soldador')
+            ->assertSee('3115556677')
+            ->assertSee('29/11/2026');
+    }
+
+    public function test_datatables_assets_are_loaded_in_the_panel(): void
+    {
+        $this->actingAs($this->empleador())
+            ->get('/ofertas')
+            ->assertSee('jquery.dataTables.min.js', false)
+            ->assertSee('buttons.html5.min.js', false)
+            ->assertSee('pdfmake.min.js', false);
+    }
+
     public function test_employer_can_update_offer(): void
     {
         $user = $this->empleador();

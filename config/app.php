@@ -65,7 +65,8 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    // Hora de Colombia: así las fechas de publicación y postulación no salen con un día de más en la noche.
+    'timezone' => 'America/Bogota',
 
     /*
     |--------------------------------------------------------------------------

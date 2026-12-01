@@ -146,6 +146,30 @@ Las fotos y logos se guardan en `storage/app/public/perfiles/` y en la base solo
 - Cuando un avance funcione, se pasa a `main` con una Pull Request en GitHub.
 - Los cambios de base de datos se hacen con **migraciones** (`php artisan make:migration ...`), no a mano en Workbench. Así los demás los reciben con `php artisan migrate`. Después, volver a exportar `database/hanndyjob_estructura.sql`.
 
+## Reportes con DataTables (Excel / PDF)
+
+Las tablas de listados usan [DataTables](https://datatables.net/) con buscador, paginación en español y botones **Copiar, CSV, Excel, PDF e Imprimir**. Los archivos se cargan desde CDN en `resources/views/partials/datatables.blade.php` (incluido en el layout del panel). Hoy se usa en **Mis ofertas** (`/ofertas`) y en los **postulantes** de cada oferta.
+
+Para convertir cualquier tabla en reporte:
+
+```blade
+<div class="tabla-reporte">
+    <table class="data-table" data-titulo="Título que sale en el Excel/PDF" data-archivo="nombre-del-archivo">
+        <thead>
+            <tr>
+                <th>Columna</th>
+                <th class="no-export no-sort">Acciones</th> {{-- no sale en el reporte --}}
+            </tr>
+        </thead>
+        <tbody>...</tbody>
+    </table>
+</div>
+```
+
+- Para que las fechas se ordenen bien: `<td data-order="2026-11-30">30/11/2026</td>`.
+- No paginar en el controlador (`->get()`, no `->paginate()`): DataTables pagina en el navegador y así el reporte incluye todos los registros.
+- La zona horaria de la aplicación es `America/Bogota` (`config/app.php`).
+
 ## Colores y marca
 
 Los colores salen del mockup (HANN azul, DY coral, JOB verde) y están en `resources/css/app.css`:
